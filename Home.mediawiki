@@ -1,0 +1,12 @@
+A Field-Programmable Gate Array ([https://en.wikipedia.org/wiki/Field-programmable_gate_array FPGA])
+is an integrated circuit that can be configured to implement any logic circuit.
+
+= Toolchain =
+
+An FPGA development toolchain consists of:
+* a mixed graphical and text [[design entry]] tool
+* a [[simulator|]] for design verification
+* a [[synthesis|]] tool to create a configuration file
+* a software/hardware combination to [[download]] the design into the circuit
+
+The toolchain is intended to base on <i>Free and Open Source Software</i> ([https://en.wikipedia.org/wiki/Free_and_open-source_software FOSS]).

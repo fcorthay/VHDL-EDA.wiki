@@ -1,0 +1,3 @@
+= Schematic capture =
+
+A VHDL schematic capture can be made using [http://geda-project.org/ gEDA] with its [http://wiki.geda-project.org/geda:gaf schematic capture] tool.

@@ -1,3 +1,6 @@
 = Schematic capture =
 
 A VHDL schematic capture can be made using [http://geda-project.org/ gEDA] with its [http://wiki.geda-project.org/geda:gaf schematic capture] tool.
+
+As gEDA is no more in the easy to install [https://packages.debian.org/search?keywords=geda Debian apt packages], one can install [https://github.com/lepton-eda/lepton-eda Lepton EDA]&nbsp;:
+ sudo apt install lepton-eda

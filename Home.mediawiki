@@ -1,5 +1,6 @@
-A Field-Programmable Gate Array ([https://en.wikipedia.org/wiki/Field-programmable_gate_array FPGA])
+A <i>Field-Programmable Gate Array</i> ([https://en.wikipedia.org/wiki/Field-programmable_gate_array FPGA])
 is an integrated circuit that can be configured to implement any logic circuit.
+As in this circuit type everything runs in parallel, it is typically a high-speed alternative to microprocessor developments.
 
 = Toolchain =
 

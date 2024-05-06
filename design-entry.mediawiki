@@ -13,19 +13,22 @@ As a design example, we will have an [https://en.wikipedia.org/wiki/I%C2%B2S Int
 
 The directory structure is the following :
 * I2S
+** Description
 ** Schematics
 ** Symbols
-** Description
 * I2S_test
+** Description
 ** Schematics
 ** Symbols
-** Description
 
 The idea is to separate the VHDL which will be used in the hardware (found in <code>I2S</code>)
 from the one used for simulation (in <code>I2S_test</code>).
+Further down, the subdirectory <code>Symbols</code> is to contain the <code>.sym</code> gEDA symbol files,
+<code>Schematics</code> the <code>.sch</code> gEDA schematic files and
+<code>Description</code> the <code>.vhd</code> <i>Hardware Description Language</i> (HDL) code files.
 
 At the top-level, the <code>gafrc</code> file specifies where the different files (symbols, schematics) are to be found.
-As the editor searches for this kind of file when launched, one can place links to this file in all the directories where the program is expected to be launched from.
+As the editor searches for this file when launched, one can place links to this file in all the directories where the program is expected to be launched from.
 This implies that we need at least one full path to start with.
 
 The gEDA editor can make use of multiple component and schematic libraries, but doesn't specify within the schematic files where the elements come from.

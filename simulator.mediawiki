@@ -10,3 +10,8 @@ For simulation, the gEDA symbols and schematics have first to be converted to VH
 === Symbols to VHDL ===
 
 The script <code>sym2vhd</code> converts a gEDA symbol to a VHDL entity.
+
+The following example shows a single symbol conversion example (update the base path as needed) : 
+ cd ~/Documents/GitHub/VHDL-EDA
+ Scripts/sym2vhd.py I2S/Symbols/I2S-deserializer.sym
+This creates (<i>work in progress</i>) the VHDL entity <code>I2S/Description/I2S-deserializer.vhd</code>.

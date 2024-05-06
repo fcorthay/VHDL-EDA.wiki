@@ -5,6 +5,18 @@ A VHDL schematic capture can be made using [http://geda-project.org/ gEDA] with 
 As gEDA is no more in the easy to install [https://packages.debian.org/search?keywords=geda Debian apt packages], one can install [https://github.com/lepton-eda/lepton-eda Lepton EDA]&nbsp;:
  sudo apt install lepton-eda
 
+= VHDL specifics =
+
+== Symbols ==
+
+The symbols will be converted to VHDL entities.
+For this, their ports need :
+* the <code>pinlabel</code> which will be the port name
+They additionally can have :
+* a <code>porttype</code> which, if not present, defaults to <code>std_ulogic</code>
+* a <code>portrange</code> which defaults to none
+* a <code>portdirection</code> which defaults to <code>in</code>
+
 = Design example =
 
 As a design example, we will have an [https://en.wikipedia.org/wiki/I%C2%B2S Inter-IC] Sound (I2S) decoder.

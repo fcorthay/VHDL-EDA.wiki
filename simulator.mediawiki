@@ -1,0 +1,12 @@
+= VHDL simulation =
+
+The simulation is done using [http://ghdl.free.fr/ GHDL].
+ sudo apt install -y ghdl
+
+== Conversion scripts ==
+
+For simulation, the gEDA symbols and schematics have first to be converted to VHDL code.
+
+=== Symbols to VHDL ===
+
+The script <code>sym2vhd</code> converts a gEDA symbol to a VHDL entity.

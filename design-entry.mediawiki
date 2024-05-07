@@ -17,6 +17,11 @@ They additionally can have :
 * a <code>portrange</code> which defaults to none
 * a <code>portdirection</code> which defaults to <code>in</code>
 
+Generics can be added as text blocks with a key starting with <code>generic</code> and a value being the text to be added in the VHDL list of generics, without the semicolon separator.
+Here an example as it will be found the the symbol file :
+ T -8 -700 8 10 1 1 0 0 1
+ generic1=bitNb : positive := 24
+
 = Design example =
 
 As a design example, we will have an [https://en.wikipedia.org/wiki/I%C2%B2S Inter-IC] Sound (I2S) decoder.

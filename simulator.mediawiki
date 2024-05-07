@@ -16,6 +16,11 @@ The following example shows a single symbol conversion example (update the base 
  Scripts/sym2vhd.py I2S/Symbols/I2S-deserializer.sym
 This creates the VHDL entity <code>I2S/Description/I2S-deserializer.vhd</code>.
 
+The script also writes a file with the port coordinates in the scratch directory.
+This will be used by the script which converts gEDA schematics to VHDL architectures.
+
 === Schematics to VHDL ===
+
+The script <code>sch2vhd</code> converts a gEDA schematics to a VHDL architecture.
 
 (<i>work in progress</i>)

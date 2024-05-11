@@ -23,4 +23,13 @@ This will be used by the script which converts gEDA schematics to VHDL architect
 
 The script <code>sch2vhd</code> converts a gEDA schematics to a VHDL architecture.
 
+The following example shows a conversion example (update the base path as needed) : 
+ cd ~/Documents/GitHub/VHDL-EDA
+ Scripts/sym2vhd.py I2S/Symbols/I2S-deserializer.sym
+ Scripts/sym2vhd.py I2S_test/Symbols/I2S_test-deserializer_tester.sym
+ Scripts/sch2vhd.py I2S_test/Schematics/I2S_test-deserializer_tester-struct.sch
+This creates the VHDL architecture <code>I2S_test/Description/I2S-deserializer_tester.vhd</code>.
+
+= VHDL compilation =
+
 (<i>work in progress</i>)

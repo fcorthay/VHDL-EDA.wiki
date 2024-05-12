@@ -1,13 +1,8 @@
-= VHDL simulation =
-
-The simulation is done using [http://ghdl.free.fr/ GHDL].
- sudo apt install -y ghdl
-
-== Conversion scripts ==
+= Conversion scripts =
 
 For simulation, the gEDA symbols and schematics have first to be converted to VHDL code.
 
-=== Symbols to VHDL ===
+== Symbols to VHDL ==
 
 The script <code>sym2vhd</code> converts a gEDA symbol to a VHDL entity.
 
@@ -19,7 +14,7 @@ This creates the VHDL entity <code>I2S/Description/I2S-deserializer.vhd</code>.
 The script also writes a file with the port coordinates in the scratch directory.
 This will be used by the script which converts gEDA schematics to VHDL architectures.
 
-=== Schematics to VHDL ===
+== Schematics to VHDL ==
 
 The script <code>sch2vhd</code> converts a gEDA schematics to a VHDL architecture.
 
@@ -30,6 +25,14 @@ The following example shows a conversion example (update the base path as needed
  Scripts/sch2vhd.py I2S_test/Schematics/I2S_test-deserializer_tester-struct.sch
 This creates the VHDL architecture <code>I2S_test/Description/I2S-deserializer_tester.vhd</code>.
 
+If the schematics contains text blocks whose first line starts with <code>architecture start</code>,
+the remaining lines are inserted in the VHDL code right after the <code>architecture</code> statement.
+
 = VHDL compilation =
 
 (<i>work in progress</i>)
+
+= VHDL simulation =
+
+The simulation is done using [http://ghdl.free.fr/ GHDL].
+ sudo apt install -y ghdl

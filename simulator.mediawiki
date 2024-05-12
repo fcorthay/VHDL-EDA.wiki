@@ -22,8 +22,8 @@ The following example shows a conversion example (update the base path as needed
  cd ~/Documents/GitHub/VHDL-EDA
  Scripts/sym2vhd.py I2S/Symbols/I2S-deserializer.sym
  Scripts/sym2vhd.py I2S_test/Symbols/I2S_test-deserializer_tester.sym
- Scripts/sch2vhd.py I2S_test/Schematics/I2S_test-deserializer_tester-struct.sch
-This creates the VHDL architecture <code>I2S_test/Description/I2S-deserializer_tester.vhd</code>.
+ Scripts/sch2vhd.py I2S_test/Schematics/I2S_test-deserializer_testbench-struct.sch
+This creates the VHDL architecture <code>I2S_test/Description/I2S-deserializer_testbench.vhd</code>.
 
 If the schematics contains text blocks whose first line starts with <code>architecture start</code>,
 the remaining lines are inserted in the VHDL code right after the <code>architecture</code> statement.
@@ -36,7 +36,7 @@ The script <code>design2vhd</code> hierarchically converts gEDA symbols and sche
 
 The following example shows a conversion example (update the base path as needed) : 
  cd ~/Documents/GitHub/VHDL-EDA
- Scripts/design2vhd.py -v I2S_test/Schematics/I2S_test-deserializer_tester-struct.sch
+ Scripts/design2vhd.py -v I2S_test/Schematics/I2S_test-deserializer_testbench-struct.sch
  find . -iname *.vhd -exec ls -l "{}" \;  | awk '{print $6,$7,$8,$9}' | sort
 
 = VHDL compilation =

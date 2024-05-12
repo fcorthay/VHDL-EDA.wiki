@@ -33,11 +33,21 @@ the remaining lines are inserted in the VHDL code right before the architecture 
 == Hierarchical design ==
 
 The script <code>design2vhd</code> hierarchically converts gEDA symbols and schematics to VHDL starting from a top level.
+Additionally to the top-level schematics, it requires a top-level symbol with the appropriate name.
 
 The following example shows a conversion example (update the base path as needed) : 
  cd ~/Documents/GitHub/VHDL-EDA
  Scripts/design2vhd.py -v I2S_test/Schematics/I2S_test-deserializer_testbench-struct.sch
- find . -iname *.vhd -exec ls -l "{}" \;  | awk '{print $6,$7,$8,$9}' | sort
+ find . -iname *.vhd -exec ls -lt "{}" \;  | awk '{print $6,$7,$8,$9}' | sort
+
+Additionally to the temporary files in the scratch directory, following files should have been created :
+* <code>I2S_test-deserializer_testbench.vhd</code>
+* <code>I2S_test-deserializer_testbench-struct.vhd</code>
+* <code>I2S_test-deserializer_tester.vhd</code>
+* <code>I2S-deserializer.vhd</code>
+
+As we see from the list, the architectures of <code>I2S_test-deserializer_tester</code> and <code>I2S-deserializer</code>
+should exist as VHDL descriptions.
 
 = VHDL compilation =
 

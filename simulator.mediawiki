@@ -30,6 +30,15 @@ the remaining lines are inserted in the VHDL code right after the <code>architec
 Similarly, if the schematics contains text blocks whose first line starts with <code>embedded code</code>,
 the remaining lines are inserted in the VHDL code right before the architecture <code>end</code> statement.
 
+== Hierarchical design ==
+
+The script <code>design2vhd</code> hierarchically converts gEDA symbols and schematics to VHDL starting from a top level.
+
+The following example shows a conversion example (update the base path as needed) : 
+ cd ~/Documents/GitHub/VHDL-EDA
+ Scripts/design2vhd.py -v I2S_test/Schematics/I2S_test-deserializer_tester-struct.sch
+ find . -iname *.vhd -exec ls -l "{}" \;  | awk '{print $6,$7,$8,$9}' | sort
+
 = VHDL compilation =
 
 (<i>work in progress</i>)

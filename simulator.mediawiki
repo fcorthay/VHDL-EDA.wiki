@@ -70,7 +70,8 @@ The following example lets GHDL analyse (compile) the VHDL files (update the bas
  ghdl -a $testDirectory/I2S_test-deserializer_testbench.vhd
  ghdl -a $testDirectory/I2S_test-deserializer_testbench-struct.vhd
 
-GHDL allows to specify the file list without caring about the design hierarchy.
+GHDL allows to analyse the components without caring about the design hierarchy.
+Yet the entities have to be provided before the architectures.
 
 == Elaboration ==
 

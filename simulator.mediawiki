@@ -37,7 +37,7 @@ Additionally to the top-level schematics, it requires a top-level symbol with th
 
 The following example shows a conversion example (update the base path as needed) : 
  cd ~/Documents/GitHub/VHDL-EDA
- Scripts/design2vhd.py -v I2S_test/Schematics/I2S_test-deserializer_testbench-struct.sch
+ Scripts/design2vhd.py -v -l work I2S_test/Schematics/I2S_test-deserializer_testbench-struct.sch
  find . -iname *.vhd -exec ls -lt "{}" \;  | awk '{print $6,$7,$8,$9}' | sort
 
 Additionally to the temporary files in the scratch directory, following files should have been created :

@@ -47,13 +47,40 @@ Additionally to the temporary files in the scratch directory, following files sh
 * <code>I2S-deserializer.vhd</code>
 
 As we see from the list, the architectures of <code>I2S_test-deserializer_tester</code> and <code>I2S-deserializer</code>
-should exist as VHDL descriptions.
-
-= VHDL compilation =
-
-(<i>work in progress</i>)
+should independently exist as VHDL descriptions.
 
 = VHDL simulation =
 
 The simulation is done using [http://ghdl.free.fr/ GHDL].
  sudo apt install -y ghdl
+ sudo apt install -y gtkwave
+
+== Analysis ==
+
+The following example lets GHDL analyse (compile) the VHDL files (update the base path as needed) : 
+ baseDirectory="~/Documents/GitHub/VHDL-EDA"
+ designDirectory="$baseDirectory/I2S/Description"
+ testDirectory="$baseDirectory/I2S_test/Description"
+ cd /tmp
+ rm -f *.cf
+ ghdl -a $designDirectory/I2S-deserializer.vhd
+ ghdl -a $designDirectory/I2S-deserializer-rtl.vhd
+ ghdl -a $testDirectory/I2S_test-deserializer_tester.vhd
+ ghdl -a $testDirectory/I2S_test-deserializer_tester-sim.vhd
+ ghdl -a $testDirectory/I2S_test-deserializer_testbench.vhd
+ ghdl -a $testDirectory/I2S_test-deserializer_testbench-struct.vhd
+
+GHDL allows to specify the file list without caring about the design hierarchy.
+
+== Elaboration ==
+
+The further command lets GHDL elaborate the tester from the top-level : 
+ ghdl -e I2S_test_deserializer_tester
+
+== Simulation ==
+
+The simulation is done by running the elaborated system : 
+ ghdl -r I2S_test_deserializer_tester --vcd=deserializer.vcd
+
+The time signals can be viewed with :
+ gtkwave deserializer.vcd &

@@ -27,6 +27,8 @@ This creates the VHDL architecture <code>I2S_test/Description/I2S-deserializer_t
 
 If the schematics contains text blocks whose first line starts with <code>architecture start</code>,
 the remaining lines are inserted in the VHDL code right after the <code>architecture</code> statement.
+Similarly, if the schematics contains text blocks whose first line starts with <code>embedded code</code>,
+the remaining lines are inserted in the VHDL code right before the architecture <code>end</code> statement.
 
 = VHDL compilation =
 

@@ -49,6 +49,9 @@ Additionally to the temporary files in the scratch directory, following files sh
 As we see from the list, the architectures of <code>I2S_test-deserializer_tester</code> and <code>I2S-deserializer</code>
 should independently exist as VHDL descriptions.
 
+For the simulation, a list of the VHDL files to compile, <code>I2S_test-deserializer_testbench-struct-compile_list.txt</code>,
+has been written in the scratch directory.
+
 = VHDL simulation =
 
 The simulation is done using [http://ghdl.free.fr/ GHDL].
@@ -58,17 +61,14 @@ The simulation is done using [http://ghdl.free.fr/ GHDL].
 == Analysis ==
 
 The following example lets GHDL analyse (compile) the VHDL files (update the base path as needed) : 
- baseDirectory="~/Documents/GitHub/VHDL-EDA"
- designDirectory="$baseDirectory/I2S/Description"
- testDirectory="$baseDirectory/I2S_test/Description"
+ compileList="I2S_test-deserializer_testbench-struct-compile_list.txt"
+ topLevel="I2S_test_deserializer_tester"
  cd /tmp
  rm -f *.cf
- ghdl -a $designDirectory/I2S-deserializer.vhd
- ghdl -a $designDirectory/I2S-deserializer-rtl.vhd
- ghdl -a $testDirectory/I2S_test-deserializer_tester.vhd
- ghdl -a $testDirectory/I2S_test-deserializer_tester-sim.vhd
- ghdl -a $testDirectory/I2S_test-deserializer_testbench.vhd
- ghdl -a $testDirectory/I2S_test-deserializer_testbench-struct.vhd
+ while read -r vhdlFileSpec ; do
+   echo "$vhdlFileSpec"
+   ghdl -a $vhdlFileSpec
+ done < "$compileList"
 
 GHDL allows to analyse the components without caring about the design hierarchy.
 Yet the entities have to be provided before the architectures.
@@ -76,12 +76,13 @@ Yet the entities have to be provided before the architectures.
 == Elaboration ==
 
 The further command lets GHDL elaborate the tester from the top-level : 
- ghdl -e I2S_test_deserializer_tester
+ ghdl -e $topLevel
 
 == Simulation ==
 
 The simulation is done by running the elaborated system : 
- ghdl -r I2S_test_deserializer_tester --vcd=deserializer.vcd
+ ghdl -r $topLevel --vcd=$topLevel.vcd
+It will end with an error message due to the statement <code>assert false report "end of test" severity failure;</code>
 
 The time signals can be viewed with :
- gtkwave deserializer.vcd &
+ gtkwave $topLevel.vcd &
